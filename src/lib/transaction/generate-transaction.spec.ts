@@ -6,7 +6,7 @@ import {
   authenticationTemplateToCompilerBCH,
   CashAddressNetworkPrefix,
   deserializeTransaction,
-  generateTransactionBCH,
+  generateTransaction,
   hexToBin,
   lockingBytecodeToCashAddress,
   validateAuthenticationTemplate,
@@ -42,7 +42,7 @@ const maybeP2pkhTemplate: unknown = {
       unlocks: 'lock',
     },
   },
-  supported: ['BCH_2019_05', 'BCH_2019_11', 'BSV_2018_11', 'BTC_2017_08'],
+  supported: ['BCH_2019_05', 'BCH_2019_11'],
   version: 0,
 };
 
@@ -77,7 +77,7 @@ test('createCompilerBCH: generateTransaction', async (t) => {
     '68127de83d2ab77d7f5fd8d2ac6181d94473c0cbb2d0776084bf28884f6ecd77'
   );
 
-  const result = generateTransactionBCH({
+  const result = generateTransaction({
     inputs: [
       {
         outpointIndex: 1,
