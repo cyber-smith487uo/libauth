@@ -1,5 +1,4 @@
-/* eslint-disable camelcase */
-/* eslint-disable functional/no-expression-statement */
+/* eslint-disable functional/no-expression-statement, camelcase */
 
 import test from 'ava';
 
@@ -21,20 +20,20 @@ import {
   verifyTransaction,
 } from '../lib';
 
-import { twoOfThree } from './fixtures/template.2-of-3.spec.helper';
 import {
   hdPrivateKey0H,
   hdPrivateKey2H,
   hdPublicKey0H,
   hdPublicKey1H,
   hdPublicKey2H,
+  twoOfThreeJson,
 } from './transaction-e2e.spec.helper';
 
 const vmPromise = instantiateVirtualMachineBCH();
 
 // eslint-disable-next-line complexity
 test('transaction e2e tests: 2-of-3 multisig', async (t) => {
-  const template = validateAuthenticationTemplate(twoOfThree);
+  const template = validateAuthenticationTemplate(twoOfThreeJson);
   if (typeof template === 'string') {
     t.fail(template);
     return;
