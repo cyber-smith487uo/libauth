@@ -12,5 +12,3 @@ import { createInstructionSetBCH2022 } from './bch-2022-instruction-set.js';
  */
 export const createVirtualMachineBCH2022 = (standard = true) =>
   createAuthenticationVirtualMachine(createInstructionSetBCH2022(standard));
-
-export const createVirtualMachineBCH = createVirtualMachineBCH2022;

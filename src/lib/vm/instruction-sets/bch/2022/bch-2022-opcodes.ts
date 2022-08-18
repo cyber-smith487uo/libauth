@@ -284,8 +284,3 @@ export enum OpcodesBCH2022 {
   OP_UNKNOWN254 = 0xfe,
   OP_UNKNOWN255 = 0xff,
 }
-
-// eslint-disable-next-line @typescript-eslint/naming-convention
-export const OpcodesBCH = OpcodesBCH2022;
-// eslint-disable-next-line @typescript-eslint/naming-convention
-export const Opcodes = OpcodesBCH;
