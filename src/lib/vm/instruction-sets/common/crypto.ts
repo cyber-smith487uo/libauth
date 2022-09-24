@@ -27,7 +27,7 @@ import {
   useThreeStackItems,
   useTwoStackItems,
 } from './combinators.js';
-import { ConsensusCommon } from './consensus.js';
+import { ConsensusCommon, SigningSerializationTypesBCH } from './consensus.js';
 import {
   decodeBitcoinSignature,
   isValidSignatureEncodingBCHTransaction,
@@ -167,7 +167,12 @@ export const opCheckSig =
           AuthenticationErrorCommon.invalidPublicKeyEncoding
         );
       }
-      if (!isValidSignatureEncodingBCHTransaction(bitcoinEncodedSignature)) {
+      if (
+        !isValidSignatureEncodingBCHTransaction(
+          bitcoinEncodedSignature,
+          SigningSerializationTypesBCH
+        )
+      ) {
         return applyError(
           state,
           AuthenticationErrorCommon.invalidSignatureEncoding,
@@ -191,7 +196,7 @@ export const opCheckSig =
       const digest = hash256(serialization, sha256);
 
       // eslint-disable-next-line functional/no-expression-statement, functional/immutable-data
-      state.signedMessages.push(serialization);
+      state.signedMessages.push({ digest, serialization });
 
       const useSchnorr =
         signature.length === ConsensusCommon.schnorrSignatureLength;
@@ -316,7 +321,8 @@ export const opCheckMultiSig =
 
                     if (
                       !isValidSignatureEncodingBCHTransaction(
-                        bitcoinEncodedSignature
+                        bitcoinEncodedSignature,
+                        SigningSerializationTypesBCH
                       )
                     ) {
                       return applyError(
@@ -339,7 +345,7 @@ export const opCheckMultiSig =
                     const digest = hash256(serialization, sha256);
 
                     // eslint-disable-next-line functional/no-expression-statement, functional/immutable-data
-                    finalState.signedMessages.push(serialization);
+                    finalState.signedMessages.push({ digest, serialization });
 
                     if (
                       signature.length ===
@@ -459,7 +465,7 @@ export const opCheckDataSig =
       const digest = sha256.hash(message);
 
       // eslint-disable-next-line functional/no-expression-statement, functional/immutable-data
-      nextState.signedMessages.push(message);
+      nextState.signedMessages.push({ digest, message });
 
       const useSchnorr =
         signature.length === ConsensusCommon.schnorrSignatureLength;
